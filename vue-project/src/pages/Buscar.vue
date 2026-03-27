@@ -8,6 +8,19 @@ const origen = ref("");
 const destino = ref("");
 const fecha = ref("");
 const pasajeros = ref(1);
+const error = ref("");
+
+const mostrarError = ref(false);
+
+const lanzarError = (mensaje) => {
+  error.value = mensaje;
+  mostrarError.value = true;
+
+  setTimeout(() => {
+    mostrarError.value = false;
+  }, 3000);
+};
+
 
 const sumar = () => {
   if (pasajeros.value < 4) pasajeros.value++;
@@ -18,6 +31,55 @@ const restar = () => {
 };
 
 const buscar = () => {
+
+  error.value = "";
+
+  // 🔴 ORIGEN
+  if (!origen.value) {
+
+    lanzarError( "Seleccione un origen");
+    return;
+  }
+
+  // 🔴 DESTINO
+  if (!destino.value) {
+    lanzarError( "Seleccione un destino");
+    return;
+  }
+
+  // 🔴 FECHA
+  if (!fecha.value) {
+    lanzarError("Seleccione una fecha");
+    return;
+  }
+
+  // 🔴 MISMO ORIGEN Y DESTINO
+  if (origen.value === destino.value) {
+    lanzarError ("Origen y destino no pueden ser iguales");
+    return;
+  }
+
+  // 🔴 FECHA PASADA
+const hoy = new Date();
+const fechaHoy = new Date(
+  hoy.getFullYear(),
+  hoy.getMonth(),
+  hoy.getDate()
+);
+
+const partes = fecha.value.split("-");
+const fechaSeleccionada = new Date(
+  partes[0],
+  partes[1] - 1,
+  partes[2]
+);
+
+if (fechaSeleccionada < fechaHoy) {
+  lanzarError( "No puedes seleccionar una fecha pasada");
+  return;
+}
+
+  // ✅ TODO OK
   router.push({
     path: "/viajes",
     query: {
@@ -27,7 +89,9 @@ const buscar = () => {
       pasajeros: pasajeros.value
     }
   });
+
 };
+
 </script>
 
 <template>
@@ -39,6 +103,12 @@ const buscar = () => {
 >
 
 <div class="absolute inset-0 bg-black opacity-40"></div>
+<div
+v-if="mostrarError"
+class="absolute top-5 left-1/2 transform -translate-x-1/2 bg-red-500 text-white px-4 py-2 rounded shadow-lg animate-bounce z-20"
+>
+⚠️ {{ error }}
+</div>
 
 <div class="relative bg-white p-8 rounded-xl shadow-lg w-[400px] z-10">
 
@@ -188,6 +258,11 @@ class="bg-orange-500 text-white w-full py-2 rounded hover:bg-orange-600 transiti
 >
 Buscar
 </button>
+
+<p v-if="error" class="text-red-500 text-sm mt-2">
+{{ error }}
+</p>
+
 
 </div>
 
