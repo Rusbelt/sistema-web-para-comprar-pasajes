@@ -1,2 +1,19 @@
 
 @import "tailwindcss";
+
+html,
+body,
+#app {
+  min-width: 0;
+  width: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}

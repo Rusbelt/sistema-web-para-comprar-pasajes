@@ -1,14 +1,18 @@
 <script setup>
 import { ref } from "vue";
+import { useRoute } from "vue-router";
 import seat from "../assets/seat.svg";
 
 const seleccionado = ref(null);
+const route = useRoute();
+const precioDelantero = Number(route.query.precioDelantero || 0);
+const precioTrasero = Number(route.query.precioTrasero || 0);
 
 const asientos = [
-  { id: 1, precio: 280, ocupado: false },
-  { id: 2, precio: 250, ocupado: false },
-  { id: 3, precio: 250, ocupado: true },
-  { id: 4, precio: 250, ocupado: false }
+  { id: 1, precio: precioDelantero, ocupado: false },
+  { id: 2, precio: precioTrasero, ocupado: false },
+  { id: 3, precio: precioTrasero, ocupado: true },
+  { id: 4, precio: precioTrasero, ocupado: false }
 ];
 
 const seleccionar = (a) => {
@@ -35,43 +39,43 @@ const filtro = (a) => {
 
 <template>
 <!-- ✅ STEPPER -->
-<div class="flex justify-center gap-10 mb-6">
+<div class="mx-auto mb-0 grid max-w-3xl grid-cols-4 gap-2 bg-gray-100 px-4 py-5 sm:gap-6">
 
 <div class="text-center">
 <div class="w-10 h-10 bg-orange-500 text-white rounded-full flex items-center justify-center mx-auto">
 1
 </div>
-<p class="text-sm mt-1">Destino y fecha</p>
+<p class="mt-1 text-[10px] leading-tight sm:text-sm">Destino y fecha</p>
 </div>
 
 <div class="text-center">
 <div class="w-10 h-10 border rounded-full flex items-center justify-center mx-auto">
 2
 </div>
-<p class="text-sm mt-1">Selecciona asientos</p>
+<p class="mt-1 text-[10px] leading-tight sm:text-sm">Selecciona asientos</p>
 </div>
 
 <div class="text-center">
 <div class="w-10 h-10 border rounded-full flex items-center justify-center mx-auto">
 3
 </div>
-<p class="text-sm mt-1">Registra tus datos</p>
+<p class="mt-1 text-[10px] leading-tight sm:text-sm">Registra tus datos</p>
 </div>
 
 <div class="text-center">
 <div class="w-10 h-10 border rounded-full flex items-center justify-center mx-auto">
 4
 </div>
-<p class="text-sm mt-1">Realiza el pago</p>
+<p class="mt-1 text-[10px] leading-tight sm:text-sm">Realiza el pago</p>
 </div>
 
 </div>
 
 
-<div class="min-h-screen flex items-center justify-center gap-8 bg-gray-100">
+<div class="min-h-screen flex flex-col items-center justify-start gap-5 bg-gray-100 px-4 py-6 lg:flex-row lg:items-start lg:justify-center lg:gap-8">
 
   <!-- ✅ PANEL VIAJE (IZQUIERDA) -->
-  <div class="bg-white p-6 rounded-xl shadow w-[300px]">
+  <div class="w-full max-w-sm rounded-xl bg-white p-4 shadow sm:p-6 lg:w-[300px]">
 
     <h3 class="text-lg font-bold mb-4">
       Viaje de ida
@@ -106,13 +110,13 @@ const filtro = (a) => {
   </div>
 
   <!-- ✅ MAPA DE ASIENTOS (DERECHA) -->
-  <div class="bg-white p-6 rounded-xl shadow">
+  <div class="w-full max-w-sm rounded-xl bg-white p-4 shadow sm:p-6">
 
     <h2 class="text-center text-xl font-bold mb-4">
       Seleccione su asiento
     </h2>
 
-    <div class="relative w-[300px] h-[400px] bg-gray-200 rounded-3xl border">
+    <div class="relative mx-auto h-[400px] w-[300px] max-w-full rounded-3xl border bg-gray-200">
 
       <!-- ASIENTO 1 -->
       <div
@@ -126,7 +130,7 @@ class="w-16 h-16 transition hover:scale-110"
 />
 <span
 class="text-[11px] font-bold px-2 py-[2px] rounded-full shadow border mb-1"
-:class="asientos[1].ocupado
+:class="asientos[0].ocupado
 ? 'bg-red-500 text-white border-red-500'
 : seleccionado === asientos[0].id
 ? 'bg-orange-500 text-white border-orange-500'
@@ -217,7 +221,7 @@ S/
 
 </div>
 <!-- ✅ PANEL PASAJEROS (DERECHA) -->
-  <div class="bg-white p-6 rounded-xl shadow w-[300px]">
+  <div class="w-full max-w-sm rounded-xl bg-white p-4 shadow sm:p-6 lg:w-[300px]">
 
     <h3 class="text-lg font-bold mb-4">
       Pasajeros
